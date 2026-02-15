@@ -414,6 +414,7 @@ body {
     color: white;
     padding: 2rem;
     border-radius: 12px;
+    transition: background 0.3s;
 }
 
 .result-card h3 {
@@ -433,9 +434,130 @@ body {
     border-bottom: none;
 }
 
+/* Provider-specific gradients */
+.result-card.aws-gradient {
+    background: linear-gradient(135deg, #FF9900, #FF6600);
+}
+
+.result-card.azure-gradient {
+    background: linear-gradient(135deg, #0078D4, #00BCF2);
+}
+
+.result-card.gcp-gradient {
+    background: linear-gradient(135deg, #4285F4, #34A853);
+}
+
+/* Cost Comparison Section */
+.cost-comparison {
+    padding: 6rem 0;
+    background: white;
+}
+
+.comparison-controls {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.comparison-controls .input-group {
+    margin: 0;
+}
+
+.comparison-controls input[type="number"] {
+    width: 120px;
+    padding: 0.75rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.btn-compare {
+    padding: 0.75rem 2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.btn-compare:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+}
+
+.comparison-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.comparison-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s;
+    border: 3px solid transparent;
+}
+
+.comparison-card:hover {
+    transform: translateY(-5px);
+}
+
+.comparison-card.cheapest {
+    border: 3px solid var(--accent);
+    box-shadow: 0 8px 16px rgba(16, 185, 129, 0.2);
+}
+
+.comparison-card.cheapest::before {
+    content: "💰 Best Value";
+    display: block;
+    background: var(--accent);
+    color: white;
+    padding: 0.5rem;
+    margin: -2rem -2rem 1rem -2rem;
+    border-radius: 9px 9px 0 0;
+    font-weight: 700;
+}
+
+.comparison-card h3 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.comparison-instance {
+    background: var(--light);
+    padding: 0.5rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-family: monospace;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.comparison-price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin: 1rem 0;
+}
+
+.comparison-details {
+    font-size: 0.9rem;
+    color: #6B7280;
+}
+
 /* Demo Section */
 .demo {
     padding: 6rem 0;
+    background: var(--light);
 }
 
 .terminal {
@@ -511,11 +633,12 @@ body {
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
-    transition: background 0.3s;
+    transition: background 0.3s, transform 0.3s;
 }
 
 .demo-btn:hover {
     background: var(--secondary);
+    transform: translateY(-2px);
 }
 
 /* CTA Section */

@@ -1,4 +1,4 @@
-// Cost calculation data
+// Cost calculation data for all cloud providers
 const costData = {
     aws: {
         '1-1': { type: 't3.micro', cost: 7.50 },
@@ -6,13 +6,27 @@ const costData = {
         '2-8': { type: 't3.medium', cost: 30.00 },
         '4-16': { type: 't3.large', cost: 60.00 },
         '8-32': { type: 't3.xlarge', cost: 120.00 }
+    },
+    azure: {
+        '1-1': { type: 'B1s', cost: 8.50 },
+        '2-4': { type: 'B2s', cost: 16.00 },
+        '2-8': { type: 'B2ms', cost: 32.00 },
+        '4-16': { type: 'B4ms', cost: 64.00 },
+        '8-32': { type: 'B8ms', cost: 128.00 }
+    },
+    gcp: {
+        '1-1': { type: 'e2-micro', cost: 7.00 },
+        '2-4': { type: 'e2-small', cost: 14.50 },
+        '2-8': { type: 'e2-medium', cost: 29.00 },
+        '4-16': { type: 'e2-standard-4', cost: 58.00 },
+        '8-32': { type: 'e2-standard-8', cost: 116.00 }
     }
 };
 
 // Update cost calculator
 function updateCosts() {
-    const cpu = document.getElementById('cpu-slider').value;
-    const ram = document.getElementById('ram-slider').value;
+    const cpu = parseInt(document.getElementById('cpu-slider').value);
+    const ram = parseInt(document.getElementById('ram-slider').value);
     const provider = document.getElementById('provider-select').value;
     
     document.getElementById('cpu-value').textContent = cpu;
@@ -21,12 +35,19 @@ function updateCosts() {
     // Find matching instance type
     let instanceData = costData[provider]['2-4']; // default
     
+    // Find best match based on CPU and RAM
     for (let key in costData[provider]) {
         const [keyCpu, keyRam] = key.split('-').map(Number);
         if (cpu <= keyCpu && ram <= keyRam) {
             instanceData = costData[provider][key];
             break;
         }
+    }
+    
+    // If requirements exceed largest option, use the largest
+    if (cpu > 8 || ram > 32) {
+        const keys = Object.keys(costData[provider]);
+        instanceData = costData[provider][keys[keys.length - 1]];
     }
     
     const monthlyCost = instanceData.cost;
@@ -39,13 +60,39 @@ function updateCosts() {
     document.getElementById('daily-cost').textContent = `$${dailyCost.toFixed(2)}`;
     document.getElementById('monthly-cost').textContent = `$${monthlyCost.toFixed(2)}`;
     document.getElementById('yearly-cost').textContent = `$${yearlyCost.toFixed(2)}`;
+    
+    // Update provider-specific styling
+    updateProviderStyling(provider);
+}
+
+// Update styling based on selected provider
+function updateProviderStyling(provider) {
+    const resultCard = document.querySelector('.result-card');
+    
+    if (!resultCard) return;
+    
+    // Remove existing provider classes
+    resultCard.classList.remove('aws-gradient', 'azure-gradient', 'gcp-gradient');
+    
+    // Add new provider class
+    if (provider === 'aws') {
+        resultCard.classList.add('aws-gradient');
+    } else if (provider === 'azure') {
+        resultCard.classList.add('azure-gradient');
+    } else if (provider === 'gcp') {
+        resultCard.classList.add('gcp-gradient');
+    }
 }
 
 // Initialize cost calculator
 document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('cpu-slider').addEventListener('input', updateCosts);
-    document.getElementById('ram-slider').addEventListener('input', updateCosts);
-    document.getElementById('provider-select').addEventListener('change', updateCosts);
+    const cpuSlider = document.getElementById('cpu-slider');
+    const ramSlider = document.getElementById('ram-slider');
+    const providerSelect = document.getElementById('provider-select');
+    
+    if (cpuSlider) cpuSlider.addEventListener('input', updateCosts);
+    if (ramSlider) ramSlider.addEventListener('input', updateCosts);
+    if (providerSelect) providerSelect.addEventListener('change', updateCosts);
     
     updateCosts(); // Initial calculation
 });
@@ -120,7 +167,9 @@ const demos = {
 
 function runDemo(type) {
     const terminal = document.getElementById('terminal');
-    terminal.innerHTML = demos[type];
+    if (terminal) {
+        terminal.innerHTML = demos[type];
+    }
 }
 
 // Smooth scrolling
@@ -138,6 +187,76 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 const hamburger = document.querySelector('.hamburger');
 const navMenu = document.querySelector('.nav-menu');
 
-hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-});
+if (hamburger && navMenu) {
+    hamburger.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+}
+
+// Compare providers function
+function compareProviders() {
+    const cpuInput = document.getElementById('compare-cpu');
+    const ramInput = document.getElementById('compare-ram');
+    const resultsDiv = document.getElementById('comparison-results');
+    
+    if (!cpuInput || !ramInput || !resultsDiv) {
+        console.error('Comparison elements not found');
+        return;
+    }
+    
+    const cpu = parseInt(cpuInput.value);
+    const ram = parseInt(ramInput.value);
+    
+    resultsDiv.innerHTML = '';
+    
+    const providers = ['aws', 'azure', 'gcp'];
+    const providerNames = {
+        'aws': 'Amazon AWS',
+        'azure': 'Microsoft Azure',
+        'gcp': 'Google Cloud'
+    };
+    
+    const costs = [];
+    
+    providers.forEach(provider => {
+        // Find matching instance
+        let instanceData = costData[provider]['2-4']; // default
+        
+        for (let key in costData[provider]) {
+            const [keyCpu, keyRam] = key.split('-').map(Number);
+            if (cpu <= keyCpu && ram <= keyRam) {
+                instanceData = costData[provider][key];
+                break;
+            }
+        }
+        
+        costs.push({
+            provider: provider,
+            name: providerNames[provider],
+            instance: instanceData.type,
+            monthly: instanceData.cost,
+            yearly: instanceData.cost * 12
+        });
+    });
+    
+    // Find cheapest
+    const cheapest = costs.reduce((min, p) => p.monthly < min.monthly ? p : min);
+    
+    // Create cards
+    costs.forEach(cost => {
+        const isCheapest = cost.provider === cheapest.provider;
+        
+        const card = document.createElement('div');
+        card.className = `comparison-card ${isCheapest ? 'cheapest' : ''}`;
+        card.innerHTML = `
+            <h3>${cost.name}</h3>
+            <div class="comparison-instance">${cost.instance}</div>
+            <div class="comparison-price">$${cost.monthly.toFixed(2)}</div>
+            <div class="comparison-details">
+                <div>per month</div>
+                <div style="margin-top: 0.5rem; font-weight: 600;">$${cost.yearly.toFixed(2)}/year</div>
+            </div>
+        `;
+        resultsDiv.appendChild(card);
+    });
+}

@@ -156,12 +156,12 @@
                             <span class="provider-icon">☁️</span>
                         </div>
                         <h3>Microsoft Azure</h3>
-                        <p class="provider-status">🚧 Coming Soon</p>
+                        <p class="provider-status">💰 Cost Estimation Available</p>
                     </div>
                     <div class="provider-features">
-                        <h4>Planned Services:</h4>
+                        <h4>Supported Services:</h4>
                         <ul>
-                            <li>○ Virtual Machines</li>
+                            <li>○ Virtual Machines (B-series)</li>
                             <li>○ Virtual Networks</li>
                             <li>○ Network Security Groups</li>
                             <li>○ Resource Groups</li>
@@ -170,7 +170,7 @@
                     </div>
                     <div class="provider-pricing">
                         <span class="price-from">From</span>
-                        <span class="price-amount">$8.00</span>
+                        <span class="price-amount">$8.50</span>
                         <span class="price-period">/month</span>
                     </div>
                 </div>
@@ -182,12 +182,12 @@
                             <span class="provider-icon">☁️</span>
                         </div>
                         <h3>Google Cloud Platform</h3>
-                        <p class="provider-status">🚧 Coming Soon</p>
+                        <p class="provider-status">💰 Cost Estimation Available</p>
                     </div>
                     <div class="provider-features">
-                        <h4>Planned Services:</h4>
+                        <h4>Supported Services:</h4>
                         <ul>
-                            <li>○ Compute Engine Instances</li>
+                            <li>○ Compute Engine (e2 series)</li>
                             <li>○ VPC Networks</li>
                             <li>○ Firewall Rules</li>
                             <li>○ Global Load Balancing</li>
@@ -216,8 +216,8 @@
                         <label>Cloud Provider</label>
                         <select id="provider-select">
                             <option value="aws">Amazon Web Services (AWS)</option>
-                            <option value="azure" disabled>Microsoft Azure (Coming Soon)</option>
-                            <option value="gcp" disabled>Google Cloud Platform (Coming Soon)</option>
+                            <option value="azure">Microsoft Azure</option>
+                            <option value="gcp">Google Cloud Platform (GCP)</option>
                         </select>
                     </div>
                     
@@ -271,6 +271,30 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cost Comparison Section -->
+    <section class="cost-comparison">
+        <div class="container">
+            <h2 class="section-title">Compare Cloud Costs</h2>
+            <p class="section-subtitle">See how pricing differs across providers for the same configuration</p>
+            
+            <div class="comparison-controls">
+                <div class="input-group">
+                    <label>CPU Cores</label>
+                    <input type="number" id="compare-cpu" min="1" max="8" value="2">
+                </div>
+                <div class="input-group">
+                    <label>RAM (GB)</label>
+                    <input type="number" id="compare-ram" min="1" max="32" value="4">
+                </div>
+                <button class="btn-compare" onclick="compareProviders()">Compare Prices</button>
+            </div>
+            
+            <div class="comparison-results" id="comparison-results">
+                <!-- Results will be inserted here -->
             </div>
         </div>
     </section>
@@ -341,8 +365,8 @@
                 <div class="footer-section">
                     <h4>Resources</h4>
                     <ul>
-                        <li><a href="https://github.com/yourusername/multicloud-platform">Documentation</a></li>
-                        <li><a href="https://github.com/yourusername/multicloud-platform">GitHub</a></li>
+                        <li><a href="https://github.com/Kartik4615/multicloud-platform-2">Documentation</a></li>
+                        <li><a href="https://github.com/Kartik4615/multicloud-platform-2">GitHub</a></li>
                         <li><a href="#">Quick Start</a></li>
                         <li><a href="#">API Reference</a></li>
                     </ul>
@@ -351,13 +375,13 @@
                     <h4>Connect</h4>
                     <ul>
                         <li><a href="mailto:kartikmahamuni0111@gmail.com">Email</a></li>
-                        <li><a href="#">LinkedIn</a></li>
-                        <li><a href="https://github.com/yourusername">GitHub</a></li>
+                        <li><a href="#">https://www.linkedin.com/in/kartik-mahamuni-43528a219/</a></li>
+                        <li><a href="https://github.com/Kartik4615">GitHub</a></li>
                     </ul>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 MultiCloud Platform. Built with ❤️ by Kshitija M</p>
+                <p>&copy; 2026 MultiCloud Platform. Built with ❤️ by Kartik Mahamuni</p>
             </div>
         </div>
     </footer>
